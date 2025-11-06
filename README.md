@@ -1,5 +1,5 @@
 # EXP-10
-import javax.swing.*; import java.awt.*; import java.awt.event.*;
+1.import javax.swing.*; import java.awt.*; import java.awt.event.*;
 public class complusaryQuestion { public static void main(String[] args) {
 SwingUtilities.invokeLater(() -> new RegistrationForm());
 }
@@ -65,5 +65,51 @@ setVisible(true);
 }
 private JLabel createLabel(String text, Font font) { JLabel label = new JLabel(text); label.setFont(font);
 label.setHorizontalAlignment(SwingConstants.CENTER); return label;
+}
+}
+2.import javax.swing.*; import java.awt.*; import java.awt.event.*;
+public class oddQuestion extends JFrame implements ActionListener { private JTextField userField;
+ 
+private JPasswordField passField; private JButton loginBtn;
+public oddQuestion() {
+// Frame settings setTitle("Login Form"); setSize(400, 250);
+setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);+ setLocationRelativeTo(null);
+
+JPanel panel = new JPanel(new GridBagLayout()); panel.setBackground(new Color(245, 245, 245)); GridBagConstraints gbc = new GridBagConstraints(); gbc.insets = new Insets(10, 10, 10, 10);
+gbc.fill = GridBagConstraints.HORIZONTAL;
+// Username Label
+JLabel userLabel = new JLabel("Username:"); userLabel.setFont(new Font("Arial", Font.BOLD, 14)); gbc.gridx = 0;
+gbc.gridy = 0; panel.add(userLabel, gbc);
+// Username Field
+userField = new JTextField(15); gbc.gridx = 1;
+gbc.gridy = 0;
+ 
+panel.add(userField, gbc);
+// Password Label
+JLabel passLabel = new JLabel("Password:"); passLabel.setFont(new Font("Arial", Font.BOLD, 14)); gbc.gridx = 0;
+gbc.gridy = 1; panel.add(passLabel, gbc);
+// Password Field
+passField = new JPasswordField(15); gbc.gridx = 1;
+gbc.gridy = 1; panel.add(passField, gbc);
+// Login Button
+loginBtn = new JButton("Login"); loginBtn.setBackground(new Color(66, 133, 244)); loginBtn.setForeground(Color.WHITE); loginBtn.setFocusPainted(false); loginBtn.setFont(new Font("Arial", Font.BOLD, 14)); loginBtn.addActionListener(this);
+gbc.gridx = 0;
+gbc.gridy = 2;
+gbc.gridwidth = 2;
+gbc.anchor = GridBagConstraints.CENTER; panel.add(loginBtn, gbc);
+ 
+// Add panel to frame add(panel); setVisible(true);
+}
+public void actionPerformed(ActionEvent e) { String user = userField.getText().trim();
+String pass = new String(passField.getPassword()).trim(); if (user.equals("Karunya") && pass.equals("Karunya")) {
+JOptionPane.showMessageDialog(this, "Login Successful!",
+"Success", JOptionPane.INFORMATION_MESSAGE);
+} else {
+JOptionPane.showMessageDialog(this,
+"Login Failed! Invalid username or password.", "Error",
+JOptionPane.ERROR_MESSAGE);
+}
+}
+public static void main(String[] args) { SwingUtilities.invokeLater(() -> new oddQuestion());
 }
 }
